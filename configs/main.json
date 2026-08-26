@@ -1,0 +1,201 @@
+{
+  "experiment_name": "main",
+  "meta_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "environments": [
+    "lost_sales",
+    "perishable"
+  ],
+  "algorithms": [
+    "dqn",
+    "sac"
+  ],
+  "methods": [
+    {
+      "name": "td",
+      "target": "td",
+      "federated": false,
+      "popart": false
+    },
+    {
+      "name": "td_pa",
+      "target": "td",
+      "federated": false,
+      "popart": true
+    },
+    {
+      "name": "td_fed",
+      "target": "td",
+      "federated": true,
+      "popart": false
+    },
+    {
+      "name": "td_fed_pa",
+      "target": "td",
+      "federated": true,
+      "popart": true
+    },
+    {
+      "name": "fh",
+      "target": "finite_horizon",
+      "federated": false,
+      "popart": false
+    },
+    {
+      "name": "fh_pa",
+      "target": "finite_horizon",
+      "federated": false,
+      "popart": true
+    },
+    {
+      "name": "fh_fed",
+      "target": "finite_horizon",
+      "federated": true,
+      "popart": false
+    },
+    {
+      "name": "fh_fed_pa",
+      "target": "finite_horizon",
+      "federated": true,
+      "popart": true
+    }
+  ],
+  "store_groups": [
+    {
+      "name": "high",
+      "count": 2,
+      "lambda": 100.0
+    },
+    {
+      "name": "medium",
+      "count": 4,
+      "lambda": 10.0
+    },
+    {
+      "name": "low",
+      "count": 8,
+      "lambda": 1.0
+    }
+  ],
+  "environment": {
+    "lead_time": 2,
+    "shelf_life": 4,
+    "history_length": 7,
+    "grid_level": 10,
+    "max_order": 30.0,
+    "demand_min": 0.0,
+    "demand_max": 15.0,
+    "demand_period": 14.0,
+    "ordering_cost": [
+      10.0,
+      10.0
+    ],
+    "holding_cost": [
+      1.0,
+      10.0
+    ],
+    "lost_sales_cost": [
+      20.0,
+      80.0
+    ],
+    "waste_cost": [
+      20.0,
+      80.0
+    ]
+  },
+  "training": {
+    "interactions": 40000,
+    "episode_length": 10,
+    "update_interval": 5,
+    "batch_size": 64,
+    "buffer_capacity": 40000,
+    "hidden_dims": [
+      64,
+      64
+    ],
+    "gradient_clip": 10.0,
+    "dqn_learning_rate": 0.0001,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.1,
+    "epsilon_decay_fraction": 0.8,
+    "sac_actor_learning_rate": 0.0001,
+    "sac_critic_learning_rate": 0.0002,
+    "sac_temperature_learning_rate": 0.0003,
+    "sac_initial_temperature": 0.1,
+    "sac_target_entropy_rate": 0.9,
+    "target_tau": 0.05,
+    "popart_beta": 0.001,
+    "discount_factor": 0.99,
+    "finite_horizon": 4,
+    "aggregation_interval": 1000,
+    "validation_interval": 4000,
+    "device": "cpu"
+  },
+  "evaluation": {
+    "episodes": 10,
+    "episode_length": 100
+  },
+  "benchmark": {
+    "level_min": 0.0,
+    "level_max": 120.0,
+    "level_count": 9,
+    "caps": [
+      6.0,
+      12.0,
+      18.0,
+      24.0,
+      30.0
+    ],
+    "search_episodes": 8
+  }
+}
